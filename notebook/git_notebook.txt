@@ -32,7 +32,5 @@ git branch -D my_feature_branch : 强制删除未合并的分支
 
 
 
-在新的服务器上需要生成公私钥
-ssh-keygen -t rsa -b 4096 -C "your-email@example.com"
-将公钥添加到github上的setting的ssh和GPG keys上
+
 

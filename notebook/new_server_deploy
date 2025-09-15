@@ -1,0 +1,56 @@
+ifconfig 查看服务器的ip   inet:ip
+ssh 免密登陆 
+复制公钥到服务器: ssh-copy-id username@remote_server
+
+1: 安装zsh
+sudo apt update
+sudo apt install zsh
+	将 zsh 设置为默认 shell
+chsh -s $(which zsh)
+	安装 Oh My Zsh
+sh -c "$(curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)"
+
+
+2：传输.zshrc 和 my-config
+rsync -avz --progress ~/.zshrc  username@remote_server:~/
+rsync -avz --progress ~/my-config  username@remote_server:~/
+
+rsync -avz -e 'ssh -p 5000' ~/.zshrc root@120.79.189.30:~/
+二舅服务器要加端口
+
+
+source .zshrc
+
+crontab :定时执行脚本
+定时传输 .zshrc 和 my-config 进行同步
+
+
+3: 安装vimplug
+curl -fLo ~/.vim/autoload/plug.vim --create-dirs \
+    https://raw.githubusercontent.com/junegunn/vim-plug/master/plug.vim
+
+
+4: 安装anaconda 和 conda创建虚拟环境
+官网下载安装包https://www.anaconda.com/download/success
+
+使用rsync 将安装包传输到远程服务器
+rsync -avz --progress /path/to/Anaconda3-2023.11-Linux-x86_64.sh  username@remote_server:/path/to/target/directory
+
+rsync -avz --progress  -e 'ssh -p 5000' /path/to/Anaconda3-2023.11-Linux-x86_64.sh  root@120.79.189.30:~/
+二舅服务器要加端口
+
+
+
+
+赋予安装脚本执行权限，并执行它来安装 Anaconda
+chmod +x Anaconda3-2023.11-Linux-x86_64.sh
+./Anaconda3-2023.11-Linux-x86_64.sh
+
+初始化 Anaconda，使其在 shell 启动时自动激活
+~/anaconda3/bin/conda init
+
+conda --version
+
+
+
+

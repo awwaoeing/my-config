@@ -1,0 +1,35 @@
+1: Jupyter configuration
+
+jupyter console --generate-config
+Edit the following file: ~/.jupyter/jupyter_console_config.py
+c.ZMQTerminalInteractiveShell.include_other_output = True
+
+2: 让 Jupyter Console 明确地使用 python3 解释器，需要修改 Jupyter Kernel 的配置。 以下是步骤
+
+2.1: jupyter kernelspec list : 这会列出所有已安装的 Kernel 及其位置。 找到与你当前 Jupyter Console 使用的 Kernel 对应的位置（例如 /root/.local/share/jupyter/kernels/python3）。
+
+修改 Kernel 的 kernel.json 文件:
+进入 Kernel 对应的目录，并编辑 kernel.json 文件。 例如：
+cd /root/.local/share/jupyter/kernels/python3
+vim kernel.json  # 或者使用你喜欢的编辑器
+
+
+修改 argv 中的 Python 解释器路径:将 "argv" 数组中的第一个元素（Python 解释器的路径）修改为 /root/anaconda3/envs/myenv/bin/python3。 确保路径正确。修改后的 kernel.json 文件应该类似如下
+
+{
+ "argv": [
+  "/root/anaconda3/envs/myenv/bin/python", 修改为/root/anaconda3/envs/myenv/bin/python3
+  "-m",
+  "ipykernel_launcher",
+  "-f",
+  "{connection_file}"
+ ],
+ "display_name": "Python 3",
+ "language": "python",
+ "metadata": {
+  "debugger": false
+ }
+}
+
+
+

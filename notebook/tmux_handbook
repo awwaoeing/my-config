@@ -1,0 +1,12 @@
+使用  C-a来启动tmux才能用快捷指令如分割pane
+分割pane :   中英+/  中英+-
+C-a x 关闭当前窗格
+C-a d 退出当前tmux并保持进程不中断
+C-a h/l/j/k 在不同pane之间跳转
+C-a z 将当前pane全屏显示，摁两次恢复原来分离状态
+tmux ls 查看所有会话
+tmux attach -t 0/1/2 接入已存在的会话,0/1/2为session编号
+tmux kill-session -t 0/1/2 杀死某个会话
+C-a + [ 后才能复制粘贴内容到系统剪切板上
+
+

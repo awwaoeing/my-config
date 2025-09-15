@@ -35,7 +35,7 @@ au BufReadPost * if line("'\"") > 1 && line("'\"") <= line("$") | exe "normal! g
 syntax on
 
 "设置行号，鼠标
-set nu
+set relativenumber
 set mouse=a
 
 "设置备份
@@ -96,9 +96,13 @@ nnoremap tt :UndotreeToggle<CR>
 nnoremap fo za
 "}}}
 
+" 设置所有模式下的光标为竖线
+let &guicursor = "n-v-c:ver100,i:ver100,r:ver100,o:hor50"
+
 "{{{插件管理
 call plug#begin('~/.vim/pluggen')
 Plug 'jupyter-vim/jupyter-vim'
+Plug 'sillybun/vim-repl'
 
 Plug 'scrooloose/nerdtree'
 Plug 'mbbill/undotree'
@@ -113,6 +117,10 @@ Plug 'szymonmaszke/vimpyter'
 
 Plug 'jpalardy/vim-slime', { 'for': 'python' }
 Plug 'hanschen/vim-ipython-cell', { 'for': 'python' }
+
+" Vim REPL 插件
+Plug 'sillybun/vim-repl'
+
 
 call plug#end()
 
@@ -183,6 +191,16 @@ vmap     <buffer> <silent> <localleader>w  <Plug>JupyterRunVisual
 
 
 
+" 手动定义 cling REPL
+let g:repl_cling = {
+      \ 'command': '/snap/bin/cling',
+      \ 'language': 'cpp',
+      \ 'temporary': 1
+      \ }
+
+
+
+
 
 
 "}}}
@@ -190,18 +208,27 @@ vmap     <buffer> <silent> <localleader>w  <Plug>JupyterRunVisual
 
 
 
+autocmd FileType * setlocal formatoptions-=r
+
 
 "在插入模式摁大写 F10 (F10摁fn+10) 进入粘贴模式,从系统剪切板粘贴内容到vim 编辑器下
 set pastetoggle=<F10>
 
 
+" 配置 jupyter-console
+let g:jupytervim_enable_commands = 1
+let g:jupytervim_python_path = '/root/anaconda3/envs/myenv/bin/python3'  " 确保与 Jupyter Console 相同,替换为你的 Python 解释器路径
+let g:jupyter_kernel_path = "/root/.local/share/jupyter/runtime/kernel-98261.json"
+
 
 
 "让 vim 找到anaconda3和conda下的解释器
-
 if has('python3')
-	let g:python3_host_prog = '/opt/anaconda3/envs/myenv/bin/python3'
-	let g:pythonthree_executable='/opt/anaconda3/envs/myenv/bin/python3'
+	let g:python3_host_prog = '/root/anaconda3/envs/myenv/bin/python3'
+	let g:pythonthree_executable='/root/anaconda3/envs/myenv/bin/python3'
 endif
+
+
+
 
 
