@@ -2,17 +2,55 @@
 
 
 # If you come from bash you might have to change your $PATH.
-export PATH="/usr/local/bin:$PATH"
+#export PATH="/usr/local/bin:$PATH"
 
+###############################################################################
+#export PATH="$PATH:/usr/local/bin"
+#
+export PATH="$anaconda3/envs/myenv/bin:/opt/anaconda3/condabin:/opt/homebrew/bin:/opt/homebrew/sbin:/usr/bin:/bin:/usr/sbin:/sbin:/Library/Apple/usr/bin:/Applications/VMware Fusion Tech Preview.app/Contents/Pub"
+#这意味着，当操作系统在查找可执行文件时（例如 python 或 python3），它会：
+#export PATH="/opt/anaconda3/envs/myenv/bin:$PATH"
+export PATH="/root/anaconda3/bin:$PATH"  # commented out by conda initialize
+
+
+#111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111
+export PATH="/root/anaconda3/envs/myenv/bin:$PATH"
+#1111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111
+
+
+#首先 查找 PATH 中 前面 的目录。
+#如果找不到， 然后查找 PATH 中 后面 的目录。
+#让/usr/local/bin"最后被查找
+
+
+# 在shell里面输命令用快捷键代替
 alias g++='g++ -std=c++11'
+alias h="$HOME/my-config/server_connect.sh"
+
+# 为 make 命令设置别名，使其默认使用所有 CPU 核心进行并行编译
+alias make='make -j$(nproc)'
+
+
+####################################################################################################################
+#echo 'alias nvim="nvim -u /root/my-config/nvim/init.lua"' >> /root/.zshrc
+#################################################################################################################
+
+
+
+
+unsetopt BEEP
 
 # Path to your oh-my-zsh installation.
-export ZSH="~/.oh-my-zsh"
+export ZSH="$HOME/.oh-my-zsh"
 
 #.vimrc 加载路径
-export VIMINIT="source ~/my-config/.vimrc"
+export VIMINIT="source $HOME/my-config/.vimrc"
 
-alias tmux='tmux -f "~/my-config/.tmux/.tmux.conf"'
+# mysql的配置文件查询路径
+export MYSQL_HOME="$HOME/my-config"
+
+alias tmux='tmux -f "$HOME/my-config/.tmux/.tmux.conf"'
+alias mysql='mysql --socket=/var/run/mysqld/mysqld.sock'
 
 # Set name of the theme to load --- if set to "random", it will
 # load a random theme each time oh-my-zsh is loaded, in which case,
@@ -83,7 +121,7 @@ ZSH_THEME="jtriley"
 # Add wisely, as too many plugins slow down shell startup.
 plugins=(git)
 
-source ~/.oh-my-zsh/oh-my-zsh.sh
+source $HOME/.oh-my-zsh/oh-my-zsh.sh
 
 # User configuration
 
@@ -113,17 +151,45 @@ source ~/.oh-my-zsh/oh-my-zsh.sh
 
 # >>> conda initialize >>>
 # !! Contents within this block are managed by 'conda init' !!
-
-__conda_setup="$('~/anaconda3/bin/conda' 'shell.zsh' 'hook' 2> /dev/null)"
+__conda_setup="$('/root/anaconda3/bin/conda' 'shell.zsh' 'hook' 2> /dev/null)"
 if [ $? -eq 0 ]; then
-    eval "$__conda_setup"
+	eval "$__conda_setup"
 else
-    if [ -f "~/anaconda3/etc/profile.d/conda.sh" ]; then
-        . "~/anaconda3/etc/profile.d/conda.sh"
-    else
-        export PATH="~/anaconda3/bin:$PATH"
-    fi
+	if [ -f "/root/anaconda3/etc/profile.d/conda.sh" ]; then
+		. "/root/anaconda3/etc/profile.d/conda.sh"
+	else
+		export PATH="/root/anaconda3/bin:$PATH"
+	fi
 fi
 unset __conda_setup
 # <<< conda initialize <<<
 
+
+if [[ -n "$TMUX" ]]; then
+	  # 加载conda初始化脚本（根据实际路径修改）
+	  source ~/anaconda3/etc/profile.d/conda.sh
+	  conda activate myenv
+fi
+
+
+# 进入终端时始终是上一次的环境
+if [ -f ~/.conda_env ]; then
+	conda activate $(<~/.conda_env)
+fi
+
+
+# 只有在不在 conda 环境中时才激活 base 环境
+if [[ -z "$CONDA_DEFAULT_ENV" ]]; then
+	# 只有在不在 conda 环境中时才激活 base 环境
+	conda activate base
+fi
+
+alias nvim="nvim -u /root/my-config/nvim/init.lua"
+
+
+
+
+#alias cda="cd /mnt/StoreData2/xtp_data/"
+##export PS1="[\u\\W\\\$]"
+#export PS1='[%K{green}%F{black}%n@星河丹堤 %1~%k%f%#] '
+export PATH=$PATH:/snap/bin

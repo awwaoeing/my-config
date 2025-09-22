@@ -1,0 +1,16 @@
+{
+	"suggest.noselect": false,
+	"suggest.enablePreview": true,
+	"diagnostic.enable": true,
+	"languageserver": {
+		"clangd": {
+			"command": "clangd",
+			"rootPatterns": ["compile_commands.json", "compile_flags.txt", ".git/"],
+			"filetypes": ["c", "cpp", "objc", "objcpp"],
+			"includeDirs": [
+				"/root/my-config/源码查看"
+			]
+		}
+	}
+}
+
